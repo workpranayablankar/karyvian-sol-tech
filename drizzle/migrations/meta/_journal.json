@@ -8,6 +8,13 @@
       "when": 1792074556526,
       "tag": "0000_create_karyvian_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792074665414,
+      "tag": "0001_lock_down_karyvian_enquiries",
+      "breakpoints": true
     }
   ]
 }
