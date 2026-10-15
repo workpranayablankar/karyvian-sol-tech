@@ -14,7 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      karyvian_enquiries: {
+        Row: {
+          additional_details: string | null
+          business_email: string | null
+          career_goal: string | null
+          company_name: string | null
+          consent_given: boolean
+          contact_person: string | null
+          created_at: string
+          email: string
+          enquiry_type: string
+          expected_timeline: string | null
+          experience_level: string | null
+          full_name: string
+          hiring_requirements: string | null
+          id: string
+          job_roles_and_openings: string | null
+          phone: string | null
+          preferred_service: string | null
+          qualification_or_profession: string | null
+        }
+        Insert: {
+          additional_details?: string | null
+          business_email?: string | null
+          career_goal?: string | null
+          company_name?: string | null
+          consent_given?: boolean
+          contact_person?: string | null
+          created_at?: string
+          email: string
+          enquiry_type: string
+          expected_timeline?: string | null
+          experience_level?: string | null
+          full_name: string
+          hiring_requirements?: string | null
+          id?: string
+          job_roles_and_openings?: string | null
+          phone?: string | null
+          preferred_service?: string | null
+          qualification_or_profession?: string | null
+        }
+        Update: {
+          additional_details?: string | null
+          business_email?: string | null
+          career_goal?: string | null
+          company_name?: string | null
+          consent_given?: boolean
+          contact_person?: string | null
+          created_at?: string
+          email?: string
+          enquiry_type?: string
+          expected_timeline?: string | null
+          experience_level?: string | null
+          full_name?: string
+          hiring_requirements?: string | null
+          id?: string
+          job_roles_and_openings?: string | null
+          phone?: string | null
+          preferred_service?: string | null
+          qualification_or_profession?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
