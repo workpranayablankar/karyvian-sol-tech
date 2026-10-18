@@ -66,7 +66,7 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.985 0.007 250);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.255 0.025 260);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.255 0.025 260);
@@ -87,7 +87,7 @@
   --ring: oklch(0.58 0.14 255);
   --brand-blue: oklch(0.53 0.19 265);
   --brand-teal: oklch(0.68 0.13 180);
-  --soft-surface: oklch(0.965 0.008 250);
+  --soft-surface: oklch(0.975 0.006 250);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -283,7 +283,7 @@
   max-width: 11ch;
   margin: 1.25rem 0 1.25rem;
   color: var(--color-primary);
-  font-size: clamp(2.75rem, 5vw, 4.6rem);
+  font-size: 4.25rem;
   font-weight: 800;
 }
 
@@ -379,7 +379,7 @@
 .inner-title {
   margin: 0.8rem 0 1rem;
   color: var(--color-primary);
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-size: 2.5rem;
   font-weight: 800;
 }
 
@@ -510,7 +510,7 @@
 
 .trust-band h2 {
   margin: 0.7rem 0 0;
-  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-size: 2.3rem;
 }
 
 .trust-band .eyebrow {
@@ -529,7 +529,7 @@
 .inner-title {
   max-width: 17ch;
   margin-top: 1rem;
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: 3.5rem;
 }
 
 .inner-intro {
@@ -856,7 +856,16 @@
 
   .hero-title {
     max-width: 12ch;
-    font-size: clamp(2.6rem, 12vw, 3.5rem);
+    font-size: 3rem;
+  }
+
+  .section-heading h2,
+  .inner-title {
+    font-size: 2.25rem;
+  }
+
+  .trust-band h2 {
+    font-size: 2rem;
   }
 
   .benefit-strip {
