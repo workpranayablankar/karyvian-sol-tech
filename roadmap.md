@@ -1,4 +1,4 @@
-- [ ] Build the career-first Karyvian public pages, navigation, and responsive design.
-- [ ] Save candidate and employer enquiries privately through validated Cloud submissions.
-- [ ] Add service/pricing content and draft privacy/terms/cancellation pages.
-- [ ] Add coverage for package prices and form validation; verify browser flows and current build logs.
+- [x] Build the career-first Karyvian public pages, navigation, and responsive design.
+- [x] Save candidate and employer enquiries privately through validated Cloud submissions.
+- [x] Add service/pricing content and draft privacy/terms/cancellation pages.
+- [x] Add coverage for package prices and form validation; verify browser flows and current build logs.

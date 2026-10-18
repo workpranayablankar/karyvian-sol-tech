@@ -83,7 +83,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "Practical career counselling and recruitment support from Karyvian Solutions in Maharashtra, India.",
       },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Karyvian Solutions | People. Business. Technology." },
       {
         property: "og:description",
@@ -91,7 +90,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

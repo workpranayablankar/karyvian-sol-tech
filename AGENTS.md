@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public content in TanStack file-based routes, with shared navigation and footer in the root shell, so every page has a stable, separately shareable URL.
