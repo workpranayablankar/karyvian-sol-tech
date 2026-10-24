@@ -78,12 +78,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Karyvian Solutions | People. Business. Technology." },
+      { title: "Karyvian Solutions | Career guidance in Maharashtra" },
       {
         name: "description",
         content: "Practical career counselling and recruitment support from Karyvian Solutions in Maharashtra, India.",
       },
-      { property: "og:title", content: "Karyvian Solutions | People. Business. Technology." },
+      { property: "og:title", content: "Karyvian Solutions | Career guidance in Maharashtra" },
       {
         property: "og:description",
         content: "Practical career counselling and recruitment support from Karyvian Solutions in Maharashtra, India.",
