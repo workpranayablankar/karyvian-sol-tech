@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
 import { Button } from "@/components/ui/button";
@@ -74,7 +75,7 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
           <input name="consent_given" type="checkbox" required />
           <span>
             I agree that Karyvian Solutions may use these details to respond to my enquiry, as explained in the{" "}
-            <a className="text-link !mt-0 !inline" href="/privacy">Privacy Policy</a>.
+            <Link className="text-link !mt-0 !inline" to="/privacy">Privacy Policy</Link>.
           </span>
         </label>
       </div>

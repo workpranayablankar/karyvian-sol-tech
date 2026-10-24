@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
 
@@ -27,7 +27,7 @@ function PrivacyPage() {
       <h2>How the information is used</h2><p>The information is submitted so Karyvian Solutions can review and respond to your enquiry. Enquiry details are not displayed publicly on this website.</p>
       <h2>Sharing and handling</h2><p>Do not include sensitive personal information that is not needed to respond. The owner should confirm which service providers process enquiry details, whether any sharing is necessary, and how those arrangements are explained before this draft becomes final.</p>
       <h2>Retention and your requests</h2><p>The owner must set and publish an appropriate retention period and a process for requests to access, correct, or remove submitted details. Those specifics have not been confirmed in this draft.</p>
-      <h2>Contact about privacy</h2><p>Use the <a className="text-link !mt-0 !inline" href="/contact">contact page</a> to send a privacy-related question. No business email address or phone number is published here because official contact details have not been confirmed.</p>
+      <h2>Contact about privacy</h2><p>Use the <Link className="text-link !mt-0 !inline" to="/contact">contact page</Link> to send a privacy-related question. No business email address or phone number is published here because official contact details have not been confirmed.</p>
     </div></section>
   </SiteShell>;
 }
