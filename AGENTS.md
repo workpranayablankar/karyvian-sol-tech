@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep public content in TanStack file-based routes, with shared navigation and footer in the root shell, so every page has a stable, separately shareable URL.
+- Keep enquiry submissions behind server-side validation and privileged server writes, with no browser read or insert grants, to protect personal details and prevent validation bypass.
