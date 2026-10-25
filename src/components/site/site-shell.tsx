@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/site/brand";
-import { navigation } from "@/lib/site-content";
+import { company, navigation } from "@/lib/site-content";
 
 function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation();
