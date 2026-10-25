@@ -1,7 +1,16 @@
 export const company = {
   name: "Karyvian Solutions",
   tagline: "People. Business. Technology.",
+  careerTagline: "Your Career. Our Priority.",
+  promise: "Don't just search for opportunities. Get ready for them!",
+  strapline: "Better Profile | Better Opportunities | Brighter Future",
   location: "Maharashtra, India",
+  contact: {
+    phoneDisplay: "+91 7447332480",
+    phoneHref: "tel:+917447332480",
+    email: "prajwalkhapekar96@gmail.com",
+    whatsappUrl: "https://wa.me/917447332480",
+  },
 };
 
 export const navigation = [
@@ -20,8 +29,8 @@ export const careerServices = [
   },
   {
     title: "Professional Profile Optimization",
-    description: "Present your professional story with greater clarity across your LinkedIn profile and related career materials.",
-    deliverables: ["LinkedIn profile review", "Professional summary improvement", "Skills and experience presentation", "Role-relevant recommendations"],
+    description: "Present and market your professional story with greater clarity across your LinkedIn profile and related career materials.",
+    deliverables: ["LinkedIn profile review", "Professional summary improvement", "Skills and experience presentation", "Profile marketing recommendations", "Role-relevant guidance"],
   },
   {
     title: "Interview Preparation",
@@ -30,13 +39,34 @@ export const careerServices = [
   },
   {
     title: "Career Guidance Session",
-    description: "Explore possible paths, understand role requirements, and identify practical next steps for your situation.",
+    description: "A career consulting conversation to explore possible paths, understand role requirements, and identify practical next steps for your situation.",
     deliverables: ["Career-goal discussion", "Review of skills and experience", "Suggested career paths", "Action plan for learning and applications"],
   },
   {
     title: "Job-Search Strategy",
     description: "Bring more structure to finding relevant roles, making applications, and following up thoughtfully.",
     deliverables: ["Job-search plan", "Relevant role identification", "Application tracking template", "Recruiter outreach and follow-up guidance"],
+  },
+] as const;
+
+export const interviewGoal = {
+  headline: "Our goal: 4–5 interview opportunities per month",
+  detail:
+    "With dedicated support, we work to improve your profile visibility and help you explore relevant job opportunities. Interview opportunities depend on your profile, experience, and market requirements.",
+} as const;
+
+export const recruitmentServices = [
+  {
+    title: "Candidate Sourcing",
+    description: "Identifying and reaching out to relevant candidates for the roles you need to fill.",
+  },
+  {
+    title: "End-to-End Recruitment",
+    description: "Support across the recruitment process, from sourcing through coordination with candidates.",
+  },
+  {
+    title: "Back Office Support",
+    description: "Documentation, coordination, and administrative support that keeps your recruitment process moving.",
   },
 ] as const;
 

@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/site/brand";
-import { navigation } from "@/lib/site-content";
+import { company, navigation } from "@/lib/site-content";
 
 function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation();
@@ -80,6 +80,7 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
               Practical career guidance for people, alongside recruitment support for growing teams.
             </p>
+            <p className="mt-2 text-sm font-medium text-primary">{company.careerTagline}</p>
           </div>
           <nav className="footer-links" aria-label="Explore">
             <h2>Explore</h2>
@@ -94,10 +95,17 @@ export function SiteFooter() {
             <Link to="/terms">Terms of Service</Link>
             <Link to="/cancellation">Cancellation & Refunds</Link>
           </nav>
+          <div className="footer-links" aria-label="Contact details">
+            <h2>Contact</h2>
+            <a href={company.contact.phoneHref}>{company.contact.phoneDisplay}</a>
+            <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>
+            <a href={company.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <span className="text-sm text-muted-foreground">{company.location}</span>
+          </div>
         </div>
         <div className="footer-bottom">
           <span>© {year} Karyvian Solutions</span>
-          <span>People. Business. Technology.</span>
+          <span>{company.tagline}</span>
         </div>
       </div>
     </footer>

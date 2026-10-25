@@ -1,9 +1,10 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { company } from "@/lib/site-content";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -30,9 +31,16 @@ function ContactPage() {
       <div className="site-container contact-layout">
         <aside className="contact-sidebar">
           <h2 className="text-xl font-bold text-primary">A note before you begin</h2>
-          <p className="mt-3 text-sm text-muted-foreground">We’re based in Maharashtra, India. Service scope, price, timing, and deliverables are confirmed individually before payment.</p>
+          <p className="mt-3 text-sm text-muted-foreground">We're based in Maharashtra, India. Service scope, price, timing, and deliverables are confirmed individually before payment.</p>
           <p className="mt-3 text-sm text-muted-foreground">Career services support preparation and professional development; they do not guarantee interviews, employment, or placement.</p>
-          <Button asChild variant="outline" className="mt-5"><Link to="/privacy">Read the privacy notice <ArrowRight aria-hidden="true" /></Link></Button>
+          <div className="mt-5 space-y-2 text-sm">
+            <p><a className="font-medium underline-offset-4 hover:underline" href={company.contact.phoneHref}>{company.contact.phoneDisplay}</a></p>
+            <p><a className="font-medium underline-offset-4 hover:underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a></p>
+          </div>
+          <Button asChild variant="outline" className="mt-4">
+            <a href={company.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowUpRight aria-hidden="true" /></a>
+          </Button>
+          <Button asChild variant="ghost" className="mt-2"><Link to="/privacy">Read the privacy notice <ArrowRight aria-hidden="true" /></Link></Button>
         </aside>
         <div>
           <section className="form-panel" aria-labelledby="candidate-enquiry-title">
