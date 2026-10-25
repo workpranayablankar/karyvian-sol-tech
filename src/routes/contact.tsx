@@ -1,9 +1,10 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { company } from "@/lib/site-content";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
