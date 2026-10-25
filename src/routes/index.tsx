@@ -33,11 +33,12 @@ function HomePage() {
             <p className="hero-description">
               Practical guidance for your resume, professional profile, interviews, and job search—built around where you want to go.
             </p>
+            <p className="mt-3 text-sm font-medium text-primary">{company.promise}</p>
             <div className="hero-actions">
               <Button asChild size="lg"><Link to="/career-services">Explore career services <ArrowRight aria-hidden="true" /></Link></Button>
               <Button asChild size="lg" variant="outline"><Link to="/contact">Start an enquiry</Link></Button>
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">Based in {company.location} · Career services first</p>
+            <p className="mt-4 text-sm text-muted-foreground">{company.strapline} · Based in {company.location}</p>
           </div>
           <div className="hero-visual">
             <img className="hero-photo" src={careerGuidanceImage} alt="A career guidance conversation in a bright, welcoming workspace" fetchPriority="high" />
