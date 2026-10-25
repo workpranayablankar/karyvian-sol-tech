@@ -66,7 +66,8 @@ function HomePage() {
           </div>
           <div className="service-grid">
             {careerServices.map((service, index) => {
-              const Icon = [FileText, MessagesSquare, Compass][index % 3];
+              const serviceIcons = [FileText, MessagesSquare, Compass] as const;
+              const Icon = serviceIcons[index % serviceIcons.length] ?? FileText;
               return <article className="service-item" key={service.title}>
                 <span className="service-icon"><Icon size={21} aria-hidden="true" /></span>
                 <h3>{service.title}</h3>

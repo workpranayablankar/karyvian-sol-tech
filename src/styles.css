@@ -409,6 +409,10 @@
   background: var(--color-card);
 }
 
+.service-item:nth-child(-n + 3) {
+  grid-column: span 2;
+}
+
 .service-item:nth-child(4),
 .service-item:nth-child(5) {
   grid-column: span 3;
@@ -818,6 +822,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .service-item:nth-child(-n + 3),
   .service-item:nth-child(4),
   .service-item:nth-child(5) {
     grid-column: auto;
