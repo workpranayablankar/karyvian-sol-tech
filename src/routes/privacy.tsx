@@ -11,10 +11,10 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:title", content: "Privacy Notice (Draft) | Karyvian Solutions" },
       { property: "og:description", content: "Review how enquiry details are used by Karyvian Solutions. This draft requires owner review." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/privacy" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/privacy" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/privacy" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/privacy" }],
   }),
 });
 

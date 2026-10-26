@@ -15,10 +15,10 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact Karyvian Solutions" },
       { property: "og:description", content: "Choose a candidate or employer enquiry to get the conversation started." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/contact" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/contact" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/contact" }],
   }),
 });
 

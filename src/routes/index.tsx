@@ -4,7 +4,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
 import careerGuidanceImage from "@/assets/career-guidance.jpg";
-import { careerDisclaimer, careerServices, company, packages } from "@/lib/site-content";
+import { careerDisclaimer, careerServices, company, interviewGoal, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -15,10 +15,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Karyvian Solutions | Career guidance in Maharashtra" },
       { property: "og:description", content: "Practical career services and recruitment support from Karyvian Solutions in Maharashtra, India." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/" }],
   }),
 });
 
@@ -78,6 +78,10 @@ function HomePage() {
             })}
           </div>
           <div className="mt-8"><Button asChild variant="outline"><Link to="/career-services">See all services and pricing <ArrowRight aria-hidden="true" /></Link></Button></div>
+          <div className="notice-box mt-6">
+            <p className="font-semibold">{interviewGoal.headline}</p>
+            <p className="mt-1 text-sm">{interviewGoal.detail}</p>
+          </div>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { candidateEnquirySchema, employerEnquirySchema } from "@/lib/enquiry-schemas";
-import { packages } from "@/lib/site-content";
+import { company, interviewGoal, packages } from "@/lib/site-content";
 
 describe("Karyvian package pricing", () => {
   it("keeps the three example package prices from the brief", () => {
@@ -10,6 +10,23 @@ describe("Karyvian package pricing", () => {
       ["Professional", 999],
       ["Interview Ready", 1499],
     ]);
+  });
+});
+
+describe("owner-confirmed contact details", () => {
+  it("shows the phone and WhatsApp number from the poster", () => {
+    expect(company.contact.phoneDisplay).toBe("+91 7447332480");
+    expect(company.contact.phoneHref).toBe("tel:+917447332480");
+    expect(company.contact.whatsappUrl).toBe("https://wa.me/917447332480");
+  });
+
+  it("shows the email from the poster", () => {
+    expect(company.contact.email).toBe("prajwalkhapekar96@gmail.com");
+  });
+
+  it("states the monthly interview goal with its dependency caveat", () => {
+    expect(interviewGoal.headline).toContain("4–5");
+    expect(interviewGoal.detail).toContain("depend");
   });
 });
 

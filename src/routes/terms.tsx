@@ -11,10 +11,10 @@ export const Route = createFileRoute("/terms")({
       { property: "og:title", content: "Terms of Service (Draft) | Karyvian Solutions" },
       { property: "og:description", content: "Review draft terms for service scope, payment confirmation, and career-service limitations." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/terms" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/terms" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/terms" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/terms" }],
   }),
 });
 

@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { recruitmentServices } from "@/lib/site-content";
 
 export const Route = createFileRoute("/recruitment-support")({
   component: RecruitmentPage,
@@ -13,10 +14,10 @@ export const Route = createFileRoute("/recruitment-support")({
       { property: "og:title", content: "Recruitment Support for Employers | Karyvian Solutions" },
       { property: "og:description", content: "Share your hiring requirements, roles, and timeline for a recruitment support discussion." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/recruitment-support" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/recruitment-support" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/recruitment-support" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/recruitment-support" }],
   }),
 });
 
@@ -34,6 +35,22 @@ function RecruitmentPage() {
           <li><Check aria-hidden="true" />Hiring requirements and key preferences</li>
           <li><Check aria-hidden="true" />Expected recruitment timeline</li>
         </ul></div>
+      </div>
+    </section>
+    <section className="section-band section-band-soft">
+      <div className="site-container">
+        <div className="section-heading">
+          <span className="eyebrow">What we support</span>
+          <h2>Recruitment support we can discuss.</h2>
+          <p>The scope, terms, and engagement are agreed with you before any work begins.</p>
+        </div>
+        <div className="service-grid">
+          {recruitmentServices.map((service) => <article className="service-item" key={service.title}>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </article>)}
+        </div>
+        <div className="mt-8"><Button asChild><Link to="/contact">Send an employer enquiry <ArrowRight aria-hidden="true" /></Link></Button></div>
       </div>
     </section>
   </SiteShell>;
