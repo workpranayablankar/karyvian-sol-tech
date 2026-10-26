@@ -37,7 +37,6 @@ function CareerServicesPage() {
           <p className="font-semibold">{interviewGoal.headline}</p>
           <p className="mt-1 text-sm">{interviewGoal.detail}</p>
         </div>
-      </div>
     </section>
     <section className="section-band section-band-soft">
       <div className="site-container">
