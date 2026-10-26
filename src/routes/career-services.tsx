@@ -3,7 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
-import { careerDisclaimer, careerServices, packages } from "@/lib/site-content";
+import { careerDisclaimer, careerServices, interviewGoal, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/career-services")({
   component: CareerServicesPage,
@@ -32,6 +32,11 @@ function CareerServicesPage() {
           <h2>{service.title}</h2><p>{service.description}</p>
           <ul className="check-list">{service.deliverables.map((deliverable) => <li key={deliverable}><Check aria-hidden="true" />{deliverable}</li>)}</ul>
         </article>)}
+        </div>
+        <div className="notice-box mt-6">
+          <p className="font-semibold">{interviewGoal.headline}</p>
+          <p className="mt-1 text-sm">{interviewGoal.detail}</p>
+        </div>
       </div>
     </section>
     <section className="section-band section-band-soft">

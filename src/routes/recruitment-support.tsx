@@ -2,7 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { recruitmentServices } from "@/lib/site-content";
 
 export const Route = createFileRoute("/recruitment-support")({
   component: RecruitmentPage,
