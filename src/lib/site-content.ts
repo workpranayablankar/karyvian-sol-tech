@@ -72,27 +72,50 @@ export const recruitmentServices = [
 
 export const packages = [
   {
-    name: "Starter",
-    service: "Resume Review",
+    name: "Starter Plan",
+    audience: "For students and freshers",
     price: 499,
-    description: "A focused review of your resume and clear ways to strengthen it.",
-    includes: ["Resume review and feedback", "Formatting and content suggestions", "One agreed revision", "PDF-ready final document"],
+    includes: [
+      "Resume review and basic improvements",
+      "Career guidance session (20 minutes)",
+      "Job-search strategy",
+      "Suggestions for relevant job portals",
+    ],
   },
   {
-    name: "Professional",
-    service: "Profile Improvement",
+    name: "Career Boost",
+    audience: "For candidates actively searching for jobs",
     price: 999,
-    description: "Resume improvements paired with a review of your professional profile.",
-    includes: ["Resume improvement", "Professional profile review", "Role-relevant recommendations", "One agreed revision"],
+    includes: [
+      "Professional resume creation or rewriting",
+      "LinkedIn/profile optimization",
+      "Personalized job-search guidance",
+      "One mock interview",
+      "Relevant job opportunity sharing for 30 days",
+    ],
   },
   {
-    name: "Interview Ready",
-    service: "Preparation",
-    price: 1499,
-    description: "A combined review and practice session to help you prepare with more structure.",
-    includes: ["Resume and profile review", "One mock interview", "Personalized feedback", "Suggested preparation plan"],
+    name: "Career Accelerator",
+    audience: "For candidates wanting ongoing support",
+    price: 2999,
+    includes: [
+      "Resume and LinkedIn optimization",
+      "Two career counselling sessions",
+      "Two mock interviews",
+      "Job application strategy and tracking",
+      "Relevant opportunity sharing for 365 days",
+      "Weekly progress review",
+    ],
   },
 ] as const;
+
+export const upiPayment = {
+  upiId: "pranayablankar@oksbi",
+  payeeName: "Karyvian Solutions",
+  paymentNote: "One-time payment. Final scope, deliverables, and timing are confirmed with you before you pay.",
+  confirmNote:
+    "After paying, confirm your payment on WhatsApp. Your service begins once we verify the payment and agree on the start date.",
+} as const;
 
 export const careerDisclaimer =
   "Career services are intended to support professional development and job-search preparation. Interview calls, shortlisting, job offers, salaries, and selection decisions depend on a candidate's qualifications, experience, performance, employer requirements, and market conditions. Karyvian Solutions does not guarantee interviews, employment, or placement.";
