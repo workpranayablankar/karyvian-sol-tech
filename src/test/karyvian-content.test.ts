@@ -29,6 +29,8 @@ describe("owner-confirmed contact details", () => {
     expect(interviewGoal.detail).toContain("depend");
   });
 });
+
+describe("enquiry validation", () => {
   it("rejects a candidate enquiry without consent", () => {
     const result = candidateEnquirySchema.safeParse({
       enquiry_type: "candidate",

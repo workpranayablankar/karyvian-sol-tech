@@ -14,10 +14,10 @@ export const Route = createFileRoute("/recruitment-support")({
       { property: "og:title", content: "Recruitment Support for Employers | Karyvian Solutions" },
       { property: "og:description", content: "Share your hiring requirements, roles, and timeline for a recruitment support discussion." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/recruitment-support" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/recruitment-support" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/recruitment-support" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/recruitment-support" }],
   }),
 });
 

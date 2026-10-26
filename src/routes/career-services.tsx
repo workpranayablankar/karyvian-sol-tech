@@ -14,10 +14,10 @@ export const Route = createFileRoute("/career-services")({
       { property: "og:title", content: "Career Services & Example Pricing | Karyvian Solutions" },
       { property: "og:description", content: "Practical support for your resume, professional profile, interviews, and job search." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/career-services" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/career-services" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/career-services" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/career-services" }],
   }),
 });
 

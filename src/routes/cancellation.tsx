@@ -11,10 +11,10 @@ export const Route = createFileRoute("/cancellation")({
       { property: "og:title", content: "Cancellation & Refunds (Draft) | Karyvian Solutions" },
       { property: "og:description", content: "Review proposed cancellation and refund terms before booking a Karyvian Solutions service." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://verified-talent-site.lovable.app/cancellation" },
+      { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/cancellation" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://verified-talent-site.lovable.app/cancellation" }],
+    links: [{ rel: "canonical", href: "https://karyvian-sol-tech.lovable.app/cancellation" }],
   }),
 });
 
