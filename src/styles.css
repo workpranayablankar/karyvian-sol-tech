@@ -931,3 +931,41 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Plan details modal + UPI payment */
+.plan-badge {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  background: var(--brand-teal);
+  color: oklch(1 0 0);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.price-item {
+  position: relative;
+}
+
+.price-aside-link {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.upi-payment-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--soft-surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
