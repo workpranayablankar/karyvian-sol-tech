@@ -104,19 +104,19 @@ function HomePage() {
       <section className="section-band">
         <div className="site-container">
           <div className="section-heading">
-            <span className="eyebrow">Example packages</span>
-            <h2>A straightforward place to start.</h2>
-            <p>Illustrative packages only. Final scope, price, and timing are confirmed with you before any payment.</p>
+            <span className="eyebrow">Career consulting plans</span>
+            <h2>Pick a plan, see everything it covers.</h2>
+            <p>Open any plan for the full details, then continue to payment when you’re ready.</p>
           </div>
           <div className="pricing-grid">
-            {packages.map((item) => <article className="price-item" key={item.name}>
-              <h3>{item.name}</h3><p className="mt-2 text-sm text-muted-foreground">{item.service}</p>
+            {packages.map((item, index) => <article className={`price-item${index === 1 ? " price-item-featured" : ""}`} key={item.name}>
+              {index === 1 ? <span className="plan-badge">Recommended</span> : null}
+              <h3>{item.name}</h3><p className="mt-2 text-sm text-muted-foreground">{item.audience}</p>
               <p className="price-amount">₹{item.price.toLocaleString("en-IN")}</p>
-              <p className="text-sm text-muted-foreground">{item.description}</p>
-              <Button asChild variant="outline" className="mt-5"><Link to="/contact">Ask about this package</Link></Button>
+              <Button variant="outline" className="mt-5" onClick={() => openPlan(item)}>See full details</Button>
             </article>)}
           </div>
-          <p className="notice-box mt-5">{careerDisclaimer}</p>
+          <p className="notice-box mt-5">Each plan is a one-time payment, confirmed with you before you pay. {careerDisclaimer}</p>
         </div>
       </section>
 
