@@ -1,8 +1,10 @@
-import { ArrowRight, Check, Compass, FileText, MessagesSquare, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, Compass, FileText, MessagesSquare } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { PlanModal } from "@/components/site/plan-modal";
 import careerGuidanceImage from "@/assets/career-guidance.jpg";
 import { careerDisclaimer, careerServices, company, interviewGoal, packages } from "@/lib/site-content";
 
@@ -23,6 +25,14 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const [selectedPlan, setSelectedPlan] = useState<(typeof packages)[number] | null>(null);
+  const [planModalOpen, setPlanModalOpen] = useState(false);
+
+  function openPlan(plan: (typeof packages)[number]) {
+    setSelectedPlan(plan);
+    setPlanModalOpen(true);
+  }
+
   return (
     <SiteShell>
       <section className="hero-section">
@@ -126,6 +136,7 @@ function HomePage() {
           <div><p className="text-sm">Tell us about your hiring requirements and timeline. We’ll discuss whether the support you need is a fit.</p><Button asChild variant="secondary" className="mt-4"><Link to="/recruitment-support">Explore recruitment support <ArrowRight aria-hidden="true" /></Link></Button></div>
         </div>
       </section>
+      <PlanModal plan={selectedPlan} open={planModalOpen} onOpenChange={setPlanModalOpen} />
     </SiteShell>
   );
 }
