@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { PlanModal } from "@/components/site/plan-modal";
 import { careerDisclaimer, careerServices, interviewGoal, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/career-services")({
