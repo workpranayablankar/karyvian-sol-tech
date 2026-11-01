@@ -1,15 +1,39 @@
 import { describe, expect, it } from "vitest";
 
 import { candidateEnquirySchema, employerEnquirySchema } from "@/lib/enquiry-schemas";
-import { company, interviewGoal, packages } from "@/lib/site-content";
+import { company, interviewGoal, packages, upiPayment } from "@/lib/site-content";
+import { buildUpiUri, whatsappConfirmUrl } from "@/lib/upi";
 
-describe("Karyvian package pricing", () => {
-  it("keeps the three example package prices from the brief", () => {
+describe("Karyvian career plan pricing", () => {
+  it("keeps the three career consulting plan prices", () => {
     expect(packages.map(({ name, price }) => [name, price])).toEqual([
-      ["Starter", 499],
-      ["Professional", 999],
-      ["Interview Ready", 1499],
+      ["Starter Plan", 499],
+      ["Career Boost", 999],
+      ["Career Accelerator", 2999],
     ]);
+  });
+
+  it("lists what each plan covers", () => {
+    expect(packages[0].includes).toContain("Career guidance session (20 minutes)");
+    expect(packages[1].includes).toContain("Relevant job opportunity sharing for 30 days");
+    expect(packages[2].includes).toContain("Weekly progress review");
+  });
+});
+
+describe("UPI payment details", () => {
+  it("builds the payment link for the confirmed UPI ID and plan amount", () => {
+    const uri = buildUpiUri("Career Boost", 999);
+    expect(uri).toContain(`pa=${upiPayment.upiId}`);
+    expect(uri).toContain("am=999.00");
+    expect(uri).toContain("cu=INR");
+    expect(uri).toContain("tn=Karyvian%20Career%20Boost");
+    expect(uri.startsWith("upi://pay?")).toBe(true);
+  });
+
+  it("builds a WhatsApp confirmation link to the business number", () => {
+    const url = whatsappConfirmUrl("Starter Plan", 499);
+    expect(url).toContain("https://wa.me/917447332480");
+    expect(url).toContain("Starter%20Plan");
   });
 });
 
