@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { PlanModal } from "@/components/site/plan-modal";
 import { careerDisclaimer, careerServices, interviewGoal, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/career-services")({
@@ -22,6 +24,14 @@ export const Route = createFileRoute("/career-services")({
 });
 
 function CareerServicesPage() {
+  const [selectedPlan, setSelectedPlan] = useState<(typeof packages)[number] | null>(null);
+  const [planModalOpen, setPlanModalOpen] = useState(false);
+
+  function openPlan(plan: (typeof packages)[number]) {
+    setSelectedPlan(plan);
+    setPlanModalOpen(true);
+  }
+
   return <SiteShell>
     <PageIntro eyebrow="Career services" title="Practical support for your next step.">
       <p>Choose focused help for the part of your career journey you’re working on. We’ll confirm the scope, deliverables, price, and timing before you begin.</p>
@@ -40,15 +50,18 @@ function CareerServicesPage() {
     </section>
     <section className="section-band section-band-soft">
       <div className="site-container">
-        <div className="section-heading"><span className="eyebrow">Example pricing</span><h2>Packages to start a conversation.</h2><p>These initial examples help set expectations; final price and service details are confirmed before purchase.</p></div>
+        <div className="section-heading"><span className="eyebrow">Career consulting plans</span><h2>Pick a plan, see everything it covers.</h2><p>Open any plan to review the full details, then continue to payment when you’re ready.</p></div>
         <div className="pricing-grid">{packages.map((item, index) => <article className={`price-item${index === 1 ? " price-item-featured" : ""}`} key={item.name}>
-          <h3>{item.name}</h3><p className="mt-2 text-sm text-muted-foreground">{item.service}</p>
-          <p className="price-amount">₹{item.price.toLocaleString("en-IN")}</p><p className="text-sm text-muted-foreground">{item.description}</p>
+          {index === 1 ? <span className="plan-badge">Recommended</span> : null}
+          <h3>{item.name}</h3><p className="mt-2 text-sm text-muted-foreground">{item.audience}</p>
+          <p className="price-amount">₹{item.price.toLocaleString("en-IN")}</p>
           <ul className="check-list">{item.includes.map((detail) => <li key={detail}><Check aria-hidden="true" />{detail}</li>)}</ul>
-          <Button asChild><Link to="/contact">Enquire about this package <ArrowRight aria-hidden="true" /></Link></Button>
+          <Button onClick={() => openPlan(item)}>View full details <ArrowRight aria-hidden="true" /></Button>
+          <Link className="price-aside-link" to="/contact">Prefer to ask first? Send an enquiry.</Link>
         </article>)}</div>
-        <p className="notice-box mt-5">Pricing and scope are examples and subject to confirmation before purchase. Turnaround, revisions, and deliverables will be agreed individually before payment. {careerDisclaimer}</p>
+        <p className="notice-box mt-5">Each plan is a one-time payment. Final scope, deliverables, and timing are confirmed with you before you pay. {careerDisclaimer}</p>
       </div>
     </section>
+    <PlanModal plan={selectedPlan} open={planModalOpen} onOpenChange={setPlanModalOpen} />
   </SiteShell>;
 }
