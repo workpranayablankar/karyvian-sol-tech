@@ -77,6 +77,51 @@ export type Database = {
         }
         Relationships: []
       }
+      karyvian_project_enquiries: {
+        Row: {
+          additional_details: string | null
+          company_name: string | null
+          consent_given: boolean
+          created_at: string
+          email: string
+          estimated_budget: string
+          expected_timeline: string
+          full_name: string
+          id: string
+          phone: string
+          project_description: string
+          project_type: string
+        }
+        Insert: {
+          additional_details?: string | null
+          company_name?: string | null
+          consent_given?: boolean
+          created_at?: string
+          email: string
+          estimated_budget: string
+          expected_timeline: string
+          full_name: string
+          id?: string
+          phone: string
+          project_description: string
+          project_type: string
+        }
+        Update: {
+          additional_details?: string | null
+          company_name?: string | null
+          consent_given?: boolean
+          created_at?: string
+          email?: string
+          estimated_budget?: string
+          expected_timeline?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          project_description?: string
+          project_type?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

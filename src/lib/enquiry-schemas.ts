@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { projectEnquiryTypes } from "@/lib/site-content";
+
 const common = {
   consent_given: z.boolean().refine((value) => value, { message: "Please agree to the privacy notice." }),
   website: z.string().max(0, "Invalid submission.").optional().default(""),
@@ -45,8 +47,22 @@ export const employerEnquirySchema = z.object({
   ...common,
 });
 
+export const projectEnquirySchema = z.object({
+  enquiry_type: z.literal("project"),
+  full_name: z.string().trim().min(2, "Enter your name.").max(100),
+  email: z.string().trim().email("Enter a valid email address.").max(254),
+  phone: phoneSchema,
+  company_name: z.string().trim().max(160).optional().default(""),
+  project_type: z.enum(projectEnquiryTypes),
+  project_description: z.string().trim().min(10, "Describe your project in a little more detail.").max(2000),
+  estimated_budget: z.string().trim().min(2, "Enter an estimated budget.").max(160),
+  expected_timeline: z.string().trim().min(2, "Enter an expected timeline.").max(160),
+  ...common,
+});
+
 export const enquirySchema = z.discriminatedUnion("enquiry_type", [candidateEnquirySchema, employerEnquirySchema]);
 
 export type CandidateEnquiry = z.infer<typeof candidateEnquirySchema>;
 export type EmployerEnquiry = z.infer<typeof employerEnquirySchema>;
 export type EnquirySubmission = z.infer<typeof enquirySchema>;
+export type ProjectEnquiry = z.infer<typeof projectEnquirySchema>;

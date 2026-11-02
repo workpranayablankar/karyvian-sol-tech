@@ -78,7 +78,7 @@ export function SiteFooter() {
           <div className="footer-brand">
             <Brand />
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              Practical career guidance for people, alongside recruitment support for growing teams.
+              Career development and recruitment support for people and teams, alongside end-to-end software and digital technology solutions.
             </p>
             <p className="mt-2 text-sm font-medium text-primary">{company.careerTagline}</p>
           </div>
@@ -87,6 +87,7 @@ export function SiteFooter() {
             <Link to="/about">About Us</Link>
             <Link to="/career-services">Career Services</Link>
             <Link to="/recruitment-support">Recruitment Support</Link>
+            <Link to="/it-services">IT & Software Development</Link>
             <Link to="/contact">Contact</Link>
           </nav>
           <nav className="footer-links" aria-label="Policies">

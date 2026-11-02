@@ -969,3 +969,26 @@
   border-radius: 0.75rem;
   padding: 1rem;
 }
+
+/* IT & Software Development */
+.capability-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.capability-chip {
+  display: inline-block;
+  background: var(--soft-surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.it-faq {
+  max-width: 56rem;
+  margin: 0 auto;
+}

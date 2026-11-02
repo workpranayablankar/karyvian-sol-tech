@@ -18,7 +18,95 @@ export const navigation = [
   { label: "About Us", href: "/about" },
   { label: "Career Services", href: "/career-services" },
   { label: "Recruitment Support", href: "/recruitment-support" },
+  { label: "IT & Software", href: "/it-services" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+export const projectEnquiryTypes = [
+  "Custom Software Development",
+  "Web Development",
+  "Web Application Development",
+  "Mobile App Development",
+  "UI/UX Design",
+  "API & Backend Development",
+  "AI & Automation Solutions",
+  "Maintenance & Support",
+  "Other",
+] as const;
+
+export const itServices = [
+  {
+    title: "Custom Software Development",
+    description: "Business software, enterprise applications, and custom management systems built around how you work.",
+  },
+  {
+    title: "Web Development",
+    description: "Business websites, landing pages, portals, and responsive websites that present you professionally.",
+  },
+  {
+    title: "Web Application Development",
+    description: "SaaS platforms, CRM and ERP systems, dashboards, admin panels, and custom web applications.",
+  },
+  {
+    title: "Mobile App Development",
+    description: "Android and iOS applications for your customers and your teams.",
+  },
+  {
+    title: "UI/UX Design",
+    description: "Modern interfaces, wireframes, prototypes, and user-friendly experiences.",
+  },
+  {
+    title: "API & Backend Development",
+    description: "REST APIs, database integration, authentication, and dependable backend systems.",
+  },
+  {
+    title: "AI & Automation Solutions",
+    description: "AI-powered applications, chatbots, workflow automation, and intelligent tools.",
+  },
+  {
+    title: "Maintenance & Support",
+    description: "Bug fixing, performance optimization, security updates, and ongoing technical support.",
+  },
+] as const;
+
+export const itCapabilities = [
+  "React", "Next.js", "Node.js", "Python", "JavaScript", "TypeScript", "MongoDB", "PostgreSQL", "Cloud deployment", "AI & automation tooling",
+] as const;
+
+export const itProcess = [
+  { step: "Discover", description: "Understand your goals, users, and constraints in a scoping conversation." },
+  { step: "Plan", description: "Agree on scope, features, timeline, and a clear estimate before work begins." },
+  { step: "Design", description: "Shape the interfaces and flows your users will actually enjoy." },
+  { step: "Develop", description: "Build the software in reviewable increments with regular check-ins." },
+  { step: "Test", description: "Verify behaviour, performance, and edge cases before launch." },
+  { step: "Deploy", description: "Ship to production and hand over with documentation and support options." },
+] as const;
+
+export const itIndustries = [
+  "Startups", "Small and growing businesses", "Education and coaching", "Retail and e-commerce", "Professional services", "Healthcare and wellness",
+] as const;
+
+export const itFaqs = [
+  {
+    question: "How does a project start?",
+    answer: "Send a project enquiry describing your idea. We set up a scoping conversation to understand your goals, then share a plan with scope, timeline, and estimate before anything is committed.",
+  },
+  {
+    question: "How is the cost of a project decided?",
+    answer: "Cost depends on scope, complexity, and the technology involved. You receive a written estimate after scoping, and the final scope and price are confirmed with you before development begins.",
+  },
+  {
+    question: "Which technologies do you work with?",
+    answer: "React, Next.js, Node.js, Python, JavaScript, TypeScript, MongoDB, PostgreSQL, cloud deployment, and modern AI tooling — chosen to fit the project, not the other way round.",
+  },
+  {
+    question: "How long does a project take?",
+    answer: "It varies with scope. A website may take days to a couple of weeks; applications and platforms take longer. The timeline is agreed in the plan and tracked with regular updates.",
+  },
+  {
+    question: "Do you provide support after launch?",
+    answer: "Yes. Maintenance and support covers bug fixes, performance optimization, security updates, and ongoing technical support, arranged as an agreement that suits your needs.",
+  },
 ] as const;
 
 export const careerServices = [
