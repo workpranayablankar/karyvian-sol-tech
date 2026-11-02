@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CancellationRouteImport } from './routes/cancellation'
 import { Route as CareerServicesRouteImport } from './routes/career-services'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ItServicesRouteImport } from './routes/it-services'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RecruitmentSupportRouteImport } from './routes/recruitment-support'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -43,6 +44,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ItServicesRoute = ItServicesRouteImport.update({
+  id: '/it-services',
+  path: '/it-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/cancellation': typeof CancellationRoute
   '/career-services': typeof CareerServicesRoute
   '/contact': typeof ContactRoute
+  '/it-services': typeof ItServicesRoute
   '/privacy': typeof PrivacyRoute
   '/recruitment-support': typeof RecruitmentSupportRoute
   '/terms': typeof TermsRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/cancellation': typeof CancellationRoute
   '/career-services': typeof CareerServicesRoute
   '/contact': typeof ContactRoute
+  '/it-services': typeof ItServicesRoute
   '/privacy': typeof PrivacyRoute
   '/recruitment-support': typeof RecruitmentSupportRoute
   '/terms': typeof TermsRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/cancellation': typeof CancellationRoute
   '/career-services': typeof CareerServicesRoute
   '/contact': typeof ContactRoute
+  '/it-services': typeof ItServicesRoute
   '/privacy': typeof PrivacyRoute
   '/recruitment-support': typeof RecruitmentSupportRoute
   '/terms': typeof TermsRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/cancellation'
     | '/career-services'
     | '/contact'
+    | '/it-services'
     | '/privacy'
     | '/recruitment-support'
     | '/terms'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/cancellation'
     | '/career-services'
     | '/contact'
+    | '/it-services'
     | '/privacy'
     | '/recruitment-support'
     | '/terms'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/cancellation'
     | '/career-services'
     | '/contact'
+    | '/it-services'
     | '/privacy'
     | '/recruitment-support'
     | '/terms'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   CancellationRoute: typeof CancellationRoute
   CareerServicesRoute: typeof CareerServicesRoute
   ContactRoute: typeof ContactRoute
+  ItServicesRoute: typeof ItServicesRoute
   PrivacyRoute: typeof PrivacyRoute
   RecruitmentSupportRoute: typeof RecruitmentSupportRoute
   TermsRoute: typeof TermsRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/it-services': {
+      id: '/it-services'
+      path: '/it-services'
+      fullPath: '/it-services'
+      preLoaderRoute: typeof ItServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   CancellationRoute: CancellationRoute,
   CareerServicesRoute: CareerServicesRoute,
   ContactRoute: ContactRoute,
+  ItServicesRoute: ItServicesRoute,
   PrivacyRoute: PrivacyRoute,
   RecruitmentSupportRoute: RecruitmentSupportRoute,
   TermsRoute: TermsRoute,

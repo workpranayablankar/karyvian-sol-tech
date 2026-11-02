@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
 import { PlanModal } from "@/components/site/plan-modal";
 import careerGuidanceImage from "@/assets/career-guidance.jpg";
-import { careerDisclaimer, careerServices, company, interviewGoal, packages } from "@/lib/site-content";
+import { careerDisclaimer, careerServices, company, interviewGoal, itServices, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -127,6 +127,23 @@ function HomePage() {
             </article>)}
           </div>
           <p className="notice-box mt-5">Each plan is a one-time payment, confirmed with you before you pay. {careerDisclaimer}</p>
+        </div>
+      </section>
+
+      <section className="section-band section-band-soft">
+        <div className="site-container">
+          <div className="section-heading">
+            <span className="eyebrow">IT & Software Development</span>
+            <h2>Turning ideas into powerful digital solutions.</h2>
+            <p>Custom software, web and mobile applications, UI/UX design, APIs, and AI-powered tools for startups and businesses.</p>
+          </div>
+          <div className="service-grid">
+            {itServices.slice(0, 4).map((service) => <article className="service-item" key={service.title}>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </article>)}
+          </div>
+          <div className="mt-8"><Button asChild variant="outline"><Link to="/it-services">Explore IT & Software Development <ArrowRight aria-hidden="true" /></Link></Button></div>
         </div>
       </section>
 

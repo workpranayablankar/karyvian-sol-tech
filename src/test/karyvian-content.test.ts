@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { candidateEnquirySchema, employerEnquirySchema } from "@/lib/enquiry-schemas";
+import { candidateEnquirySchema, employerEnquirySchema, projectEnquirySchema } from "@/lib/enquiry-schemas";
 import { company, interviewGoal, packages, upiPayment } from "@/lib/site-content";
 import { buildUpiUri, whatsappConfirmUrl } from "@/lib/upi";
 
