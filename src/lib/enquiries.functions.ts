@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { enquirySchema } from "@/lib/enquiry-schemas";
+import { enquirySchema, projectEnquirySchema } from "@/lib/enquiry-schemas";
 
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input) => enquirySchema.parse(input))
@@ -37,6 +37,28 @@ export const submitEnquiry = createServerFn({ method: "POST" })
         expected_timeline: data.expected_timeline,
         additional_details: data.additional_details || null,
         consent_given: data.consent_given,
+      });
+      if (error) return { ok: false as const };
+      return { ok: true as const };
+    } catch {
+      return { ok: false as const };
+    }
+  });
+
+export const submitProjectEnquiry = createServerFn({ method: "POST" })
+  .inputValidator((input) => projectEnquirySchema.parse(input))
+  .handler(async ({ data }) => {
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.from("karyvian_project_enquiries").insert({
+        full_name: data.full_name,
+        email: data.email,
+        phone: data.phone,
+        company_name: data.company_name || null,
+        project_type: data.project_type,
+        project_description: data.project_description,
+        estimated_budget: data.estimated_budget,
+        expected_timeline: data.expected_timeline,
       });
       if (error) return { ok: false as const };
       return { ok: true as const };
