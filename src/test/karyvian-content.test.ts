@@ -88,3 +88,30 @@ describe("enquiry validation", () => {
     expect(result.success).toBe(false);
   });
 });
+describe("project enquiry validation", () => {
+  const validProject = {
+    enquiry_type: "project" as const,
+    full_name: "Ravi Kumar",
+    email: "ravi@example.com",
+    phone: "+91 98765 43210",
+    company_name: "",
+    project_type: "Web Development",
+    project_description: "We need a business website with an enquiry form and admin panel.",
+    estimated_budget: "₹25,000–₹50,000",
+    expected_timeline: "Within two months",
+    consent_given: true,
+    website: "",
+  };
+
+  it("accepts a complete project enquiry", () => {
+    expect(projectEnquirySchema.safeParse(validProject).success).toBe(true);
+  });
+
+  it("rejects a project enquiry without a real project description", () => {
+    expect(projectEnquirySchema.safeParse({ ...validProject, project_description: "short" }).success).toBe(false);
+  });
+
+  it("rejects a project enquiry without consent", () => {
+    expect(projectEnquirySchema.safeParse({ ...validProject, consent_given: false }).success).toBe(false);
+  });
+});
