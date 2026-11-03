@@ -43,6 +43,13 @@
       "when": 1793637652696,
       "tag": "0005_karyvian_project_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793691535216,
+      "tag": "0006_create_karyvian_plan_intents",
+      "breakpoints": true
     }
   ]
 }
