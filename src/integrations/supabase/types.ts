@@ -77,6 +77,39 @@ export type Database = {
         }
         Relationships: []
       }
+      karyvian_plan_intents: {
+        Row: {
+          consent_given: boolean
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          phone: string
+          plan_name: string
+          plan_price: number
+        }
+        Insert: {
+          consent_given?: boolean
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          phone: string
+          plan_name: string
+          plan_price: number
+        }
+        Update: {
+          consent_given?: boolean
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          phone?: string
+          plan_name?: string
+          plan_price?: number
+        }
+        Relationships: []
+      }
       karyvian_project_enquiries: {
         Row: {
           additional_details: string | null
