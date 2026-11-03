@@ -9,9 +9,9 @@ export const Route = createFileRoute("/recruitment-support")({
   component: RecruitmentPage,
   head: () => ({
     meta: [
-      { title: "Recruitment Support for Employers | Karyvian Solutions" },
-      { name: "description", content: "Discuss hiring requirements and recruitment support separately with Karyvian Solutions in Maharashtra, India." },
-      { property: "og:title", content: "Recruitment Support for Employers | Karyvian Solutions" },
+      { title: "Recruitment Support for Employers | Infogenify" },
+      { name: "description", content: "Discuss hiring requirements and recruitment support separately with Infogenify in Maharashtra, India." },
+      { property: "og:title", content: "Recruitment Support for Employers | Infogenify" },
       { property: "og:description", content: "Share your hiring requirements, roles, and timeline for a recruitment support discussion." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/recruitment-support" },

@@ -11,9 +11,9 @@ export const Route = createFileRoute("/it-services")({
   component: ItServicesPage,
   head: () => ({
     meta: [
-      { title: "IT & Software Development | Karyvian Solutions" },
-      { name: "description", content: "Custom software, web and mobile apps, UI/UX design, APIs, AI and automation from Karyvian Solutions in Maharashtra, India." },
-      { property: "og:title", content: "IT & Software Development | Karyvian Solutions" },
+      { title: "IT & Software Development | Infogenify" },
+      { name: "description", content: "Custom software, web and mobile apps, UI/UX design, APIs, AI and automation from Infogenify in Maharashtra, India." },
+      { property: "og:title", content: "IT & Software Development | Infogenify" },
       { property: "og:description", content: "Turning ideas into powerful digital solutions — software, web, mobile, and AI built for your business." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/it-services" },
@@ -28,7 +28,7 @@ const itIcons = [Cog, Layout, Layers, Smartphone, Code2, Cloud, Bot, LifeBuoy] a
 function ItServicesPage() {
   return <SiteShell>
     <PageIntro eyebrow="IT & Software Development" title="Turning Ideas Into Powerful Digital Solutions.">
-      <p>Karyvian Solutions builds software, web platforms, and intelligent tools for startups, businesses, entrepreneurs, and organizations — from the first sketch to launch and beyond.</p>
+      <p>Infogenify builds software, web platforms, and intelligent tools for startups, businesses, entrepreneurs, and organizations — from the first sketch to launch and beyond.</p>
       <div className="hero-actions mt-5">
         <Button asChild size="lg"><a href="#project-enquiry">Let’s Build Your Project <ArrowRight aria-hidden="true" /></a></Button>
         <Button asChild size="lg" variant="outline"><a href={`mailto:${company.contact.email}`}>Email the team</a></Button>

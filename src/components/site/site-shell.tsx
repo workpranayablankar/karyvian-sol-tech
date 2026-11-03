@@ -105,7 +105,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {year} Karyvian Solutions</span>
+          <span>© {year} Infogenify</span>
           <span>{company.tagline}</span>
         </div>
       </div>

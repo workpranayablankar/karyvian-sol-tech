@@ -11,9 +11,9 @@ export const Route = createFileRoute("/career-services")({
   component: CareerServicesPage,
   head: () => ({
     meta: [
-      { title: "Career Services & Example Pricing | Karyvian Solutions" },
-      { name: "description", content: "Explore resume, profile, interview, career guidance, and job-search services with example packages from Karyvian Solutions." },
-      { property: "og:title", content: "Career Services & Example Pricing | Karyvian Solutions" },
+      { title: "Career Services & Example Pricing | Infogenify" },
+      { name: "description", content: "Explore resume, profile, interview, career guidance, and job-search services with example packages from Infogenify." },
+      { property: "og:title", content: "Career Services & Example Pricing | Infogenify" },
       { property: "og:description", content: "Practical support for your resume, professional profile, interviews, and job search." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/career-services" },

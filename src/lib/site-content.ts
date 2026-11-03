@@ -1,5 +1,5 @@
 export const company = {
-  name: "Karyvian Solutions",
+  name: "Infogenify",
   tagline: "People. Business. Technology.",
   careerTagline: "Your Career. Our Priority.",
   promise: "Don't just search for opportunities. Get ready for them!",
@@ -199,11 +199,11 @@ export const packages = [
 
 export const upiPayment = {
   upiId: "pranayablankar@oksbi",
-  payeeName: "Karyvian Solutions",
+  payeeName: "Infogenify",
   paymentNote: "One-time payment. Final scope, deliverables, and timing are confirmed with you before you pay.",
   confirmNote:
     "After paying, confirm your payment on WhatsApp. Your service begins once we verify the payment and agree on the start date.",
 } as const;
 
 export const careerDisclaimer =
-  "Career services are intended to support professional development and job-search preparation. Interview calls, shortlisting, job offers, salaries, and selection decisions depend on a candidate's qualifications, experience, performance, employer requirements, and market conditions. Karyvian Solutions does not guarantee interviews, employment, or placement.";
+  "Career services are intended to support professional development and job-search preparation. Interview calls, shortlisting, job offers, salaries, and selection decisions depend on a candidate's qualifications, experience, performance, employer requirements, and market conditions. Infogenify does not guarantee interviews, employment, or placement.";

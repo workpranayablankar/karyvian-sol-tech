@@ -10,9 +10,9 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Contact Karyvian Solutions | Send an enquiry" },
-      { name: "description", content: "Send a private candidate or employer enquiry to Karyvian Solutions. Share what support you need and the team can follow up." },
-      { property: "og:title", content: "Contact Karyvian Solutions" },
+      { title: "Contact Infogenify | Send an enquiry" },
+      { name: "description", content: "Send a private candidate or employer enquiry to Infogenify. Share what support you need and the team can follow up." },
+      { property: "og:title", content: "Contact Infogenify" },
       { property: "og:description", content: "Choose a candidate or employer enquiry to get the conversation started." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/contact" },

@@ -15,6 +15,6 @@ export function buildUpiUri(planName: string, price: number) {
 }
 
 export function whatsappConfirmUrl(planName: string, price: number) {
-  const message = `Hi Karyvian Solutions, I have paid ₹${price.toLocaleString("en-IN")} via UPI for the ${planName} plan. My name is: `;
+  const message = `Hi Infogenify, I have paid ₹${price.toLocaleString("en-IN")} via UPI for the ${planName} plan. My name is: `;
   return `https://wa.me/917447332480?text=${encodeURIComponent(message)}`;
 }
