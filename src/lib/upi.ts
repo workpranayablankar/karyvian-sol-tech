@@ -10,7 +10,7 @@ export function buildUpiUri(planName: string, price: number) {
   params.set("pn", upiPayment.payeeName);
   params.set("am", price.toFixed(2));
   params.set("cu", "INR");
-  params.set("tn", `Karyvian ${planName}`);
+  params.set("tn", `Infogenify ${planName}`);
   return "upi://pay?" + params.toString().replace(/\+/g, "%20");
 }
 

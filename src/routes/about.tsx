@@ -23,7 +23,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return <SiteShell>
-    <PageIntro eyebrow="About Karyvian" title="People. Business. Technology.">
+    <PageIntro eyebrow="About Infogenify" title="People. Business. Technology.">
       <p>Infogenify is based in {company.location}. Career services are the primary focus, with recruitment support offered separately to employers.</p>
     </PageIntro>
     <section className="content-section">
