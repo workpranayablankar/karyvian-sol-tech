@@ -42,7 +42,7 @@ function ItServicesPage() {
           <h2>Software and digital solutions, end to end.</h2>
           <p>Start with the capability your project needs; combine them as your product grows.</p>
         </div>
-        <div className="service-grid">
+        <div className="it-service-grid">
           {itServices.map((service, index) => {
             const Icon = itIcons[index % itIcons.length] ?? Cog;
             return <article className="service-item" key={service.title}>
