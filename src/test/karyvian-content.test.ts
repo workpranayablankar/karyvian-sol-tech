@@ -4,7 +4,7 @@ import { candidateEnquirySchema, employerEnquirySchema, projectEnquirySchema } f
 import { company, interviewGoal, packages, upiPayment } from "@/lib/site-content";
 import { buildUpiUri, whatsappConfirmUrl } from "@/lib/upi";
 
-describe("Karyvian career plan pricing", () => {
+describe("Infogenify career plan pricing", () => {
   it("keeps the three career consulting plan prices", () => {
     expect(packages.map(({ name, price }) => [name, price])).toEqual([
       ["Starter Plan", 499],
@@ -26,7 +26,7 @@ describe("UPI payment details", () => {
     expect(uri).toContain("pa=pranayablankar%40oksbi");
     expect(uri).toContain("am=999.00");
     expect(uri).toContain("cu=INR");
-    expect(uri).toContain("tn=Karyvian%20Career%20Boost");
+    expect(uri).toContain("tn=Infogenify%20Career%20Boost");
     expect(uri.startsWith("upi://pay?")).toBe(true);
   });
 

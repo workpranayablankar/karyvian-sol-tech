@@ -59,6 +59,7 @@ export const submitProjectEnquiry = createServerFn({ method: "POST" })
         project_description: data.project_description,
         estimated_budget: data.estimated_budget,
         expected_timeline: data.expected_timeline,
+        consent_given: data.consent_given,
       });
       if (error) return { ok: false as const };
       return { ok: true as const };

@@ -74,7 +74,7 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
         <label className="consent-row">
           <input name="consent_given" type="checkbox" required />
           <span>
-            I agree that Karyvian Solutions may use these details to respond to my enquiry, as explained in the{" "}
+            I agree that Infogenify may use these details to respond to my enquiry, as explained in the{" "}
             <Link className="text-link !mt-0 !inline" to="/privacy">Privacy Policy</Link>.
           </span>
         </label>

@@ -9,9 +9,9 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
     meta: [
-      { title: "About Karyvian Solutions | Career-first support" },
-      { name: "description", content: "Learn about Karyvian Solutions, a Maharashtra-based business focused on practical career services." },
-      { property: "og:title", content: "About Karyvian Solutions" },
+      { title: "About Infogenify | Career-first support" },
+      { name: "description", content: "Learn about Infogenify, a Maharashtra-based business focused on practical career services." },
+      { property: "og:title", content: "About Infogenify" },
       { property: "og:description", content: "Career services first, with recruitment support as a separate offering." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://karyvian-sol-tech.lovable.app/about" },
@@ -23,8 +23,8 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return <SiteShell>
-    <PageIntro eyebrow="About Karyvian" title="People. Business. Technology.">
-      <p>Karyvian Solutions is based in {company.location}. Career services are the primary focus, with recruitment support offered separately to employers.</p>
+    <PageIntro eyebrow="About Infogenify" title="People. Business. Technology.">
+      <p>Infogenify is based in {company.location}. Career services are the primary focus, with recruitment support offered separately to employers.</p>
     </PageIntro>
     <section className="content-section">
       <div className="site-container two-column">

@@ -2,5 +2,6 @@
 - [x] Save candidate and employer enquiries privately through validated Cloud submissions.
 - [x] Add service/pricing content and draft privacy/terms/cancellation pages.
 - [x] Add coverage for package prices and form validation; verify browser flows and current build logs.
-- [ ] Plan cards show full plan details, then continue to UPI payment (QR + WhatsApp confirmation) — in progress.
-- [ ] Add IT Services & Software Development division: dedicated page, project enquiry form, homepage band, and navigation entry (career services come first).
+- [x] Plan cards show full plan details, then continue to UPI payment (QR + WhatsApp confirmation).
+- [x] Add IT Services & Software Development division: dedicated page, project enquiry form, homepage band, and navigation entry.
+- [x] Rename the company to Infogenify across all site content, metadata, and payment details.
