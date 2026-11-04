@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { projectEnquiryTypes } from "@/lib/site-content";
+import { packages, projectEnquiryTypes } from "@/lib/site-content";
 
 const common = {
   consent_given: z.boolean().refine((value) => value, { message: "Please agree to the privacy notice." }),
