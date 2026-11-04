@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { projectEnquiryTypes } from "@/lib/site-content";
+import { packages, projectEnquiryTypes } from "@/lib/site-content";
 
 const common = {
   consent_given: z.boolean().refine((value) => value, { message: "Please agree to the privacy notice." }),
@@ -61,6 +61,25 @@ export const projectEnquirySchema = z.object({
 });
 
 export const enquirySchema = z.discriminatedUnion("enquiry_type", [candidateEnquirySchema, employerEnquirySchema]);
+
+// Details a customer shares before the payment screen opens. The plan price is
+// never accepted from the client: the server looks it up from the plan name.
+export const planIntentSchema = z.object({
+  plan_name: z.enum(packages.map((p) => p.name) as [string, ...string[]]),
+  full_name: z.string().trim().min(2, "Enter your name.").max(100),
+  phone: phoneSchema,
+  email: z
+    .string()
+    .trim()
+    .max(254)
+    .optional()
+    .default("")
+    .refine((value) => value === "" || z.string().email().safeParse(value).success, {
+      message: "Enter a valid email address.",
+    }),
+  consent_given: z.boolean().refine((value) => value, { message: "Please agree to the privacy notice." }),
+  website: z.string().max(0, "Invalid submission.").optional().default(""),
+});
 
 export type CandidateEnquiry = z.infer<typeof candidateEnquirySchema>;
 export type EmployerEnquiry = z.infer<typeof employerEnquirySchema>;

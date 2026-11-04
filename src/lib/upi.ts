@@ -14,7 +14,7 @@ export function buildUpiUri(planName: string, price: number) {
   return "upi://pay?" + params.toString().replace(/\+/g, "%20");
 }
 
-export function whatsappConfirmUrl(planName: string, price: number) {
-  const message = `Hi Infogenify, I have paid ₹${price.toLocaleString("en-IN")} via UPI for the ${planName} plan. My name is: `;
+export function whatsappConfirmUrl(planName: string, price: number, contact?: { fullName: string; phone: string }) {
+  const message = `Hi Infogenify, I have paid ₹${price.toLocaleString("en-IN")} via UPI for the ${planName} plan.${contact ? ` My name is ${contact.fullName} and my number is ${contact.phone}.` : " My name is: "}`;
   return `https://wa.me/917447332480?text=${encodeURIComponent(message)}`;
 }

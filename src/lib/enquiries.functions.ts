@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { enquirySchema, projectEnquirySchema } from "@/lib/enquiry-schemas";
+import { enquirySchema, planIntentSchema, projectEnquirySchema } from "@/lib/enquiry-schemas";
+import { packages } from "@/lib/site-content";
 
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input) => enquirySchema.parse(input))
@@ -59,6 +60,30 @@ export const submitProjectEnquiry = createServerFn({ method: "POST" })
         project_description: data.project_description,
         estimated_budget: data.estimated_budget,
         expected_timeline: data.expected_timeline,
+        consent_given: data.consent_given,
+      });
+      if (error) return { ok: false as const };
+      return { ok: true as const };
+    } catch {
+      return { ok: false as const };
+    }
+  });
+
+// Records who is about to pay for which plan, before the payment screen opens.
+// The amount is looked up from the confirmed plan list, never taken from the client.
+export const submitPlanIntent = createServerFn({ method: "POST" })
+  .inputValidator((input) => planIntentSchema.parse(input))
+  .handler(async ({ data }) => {
+    try {
+      const plan = packages.find((p) => p.name === data.plan_name);
+      if (!plan) return { ok: false as const };
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.from("karyvian_plan_intents").insert({
+        plan_name: data.plan_name,
+        plan_price: plan.price,
+        full_name: data.full_name,
+        phone: data.phone,
+        email: data.email || null,
         consent_given: data.consent_given,
       });
       if (error) return { ok: false as const };
