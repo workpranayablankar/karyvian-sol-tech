@@ -68,7 +68,7 @@ export function PlanModal({
       website: honeypot,
     });
     if (!parsed.success) {
-      setError(parsed.error.issues[0].message);
+      setError(parsed.error.issues[0]?.message ?? "Please check your details and try again.");
       return;
     }
 
