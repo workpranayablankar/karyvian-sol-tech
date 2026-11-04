@@ -120,3 +120,42 @@ describe("project enquiry validation", () => {
     expect(projectEnquirySchema.safeParse({ ...validProject, consent_given: false }).success).toBe(false);
   });
 });
+
+describe("plan payment details step", () => {
+  const validIntent = {
+    plan_name: "Career Boost",
+    full_name: "Asha Rao",
+    phone: "+91 98765 43210",
+    email: "",
+    consent_given: true,
+    website: "",
+  };
+
+  it("accepts complete plan details with name and number", () => {
+    expect(planIntentSchema.safeParse(validIntent).success).toBe(true);
+  });
+
+  it("accepts an optional email and rejects an invalid one", () => {
+    expect(planIntentSchema.safeParse({ ...validIntent, email: "asha@example.com" }).success).toBe(true);
+    expect(planIntentSchema.safeParse({ ...validIntent, email: "not-an-email" }).success).toBe(false);
+  });
+
+  it("rejects details without a name or phone number", () => {
+    expect(planIntentSchema.safeParse({ ...validIntent, full_name: "" }).success).toBe(false);
+    expect(planIntentSchema.safeParse({ ...validIntent, phone: "" }).success).toBe(false);
+  });
+
+  it("rejects an unknown plan name", () => {
+    expect(planIntentSchema.safeParse({ ...validIntent, plan_name: "Free VIP Plan" }).success).toBe(false);
+  });
+
+  it("rejects details without consent", () => {
+    expect(planIntentSchema.safeParse({ ...validIntent, consent_given: false }).success).toBe(false);
+  });
+
+  it("includes the customer's name and number in the WhatsApp confirmation link", () => {
+    const url = whatsappConfirmUrl("Career Boost", 999, { fullName: "Asha Rao", phone: "+91 98765 43210" });
+    expect(url).toContain("Asha%20Rao");
+    expect(url).toContain("+91%2098765%2043210".replace("+", "%2B"));
+  });
+});
