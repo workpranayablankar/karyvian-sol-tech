@@ -50,6 +50,13 @@
       "when": 1793691535216,
       "tag": "0006_create_karyvian_plan_intents",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794460022911,
+      "tag": "0007_record_manual_career_plan_payments",
+      "breakpoints": true
     }
   ]
 }

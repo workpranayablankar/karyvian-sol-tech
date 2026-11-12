@@ -79,34 +79,52 @@ export type Database = {
       }
       karyvian_plan_intents: {
         Row: {
+          amount_paid: number | null
           consent_given: boolean
           created_at: string
           email: string | null
           full_name: string
           id: string
+          payment_date: string | null
+          payment_reference: string | null
           phone: string
           plan_name: string
           plan_price: number
+          proof_path: string | null
+          status: string
+          status_reason: string | null
         }
         Insert: {
+          amount_paid?: number | null
           consent_given?: boolean
           created_at?: string
           email?: string | null
           full_name: string
           id?: string
+          payment_date?: string | null
+          payment_reference?: string | null
           phone: string
           plan_name: string
           plan_price: number
+          proof_path?: string | null
+          status?: string
+          status_reason?: string | null
         }
         Update: {
+          amount_paid?: number | null
           consent_given?: boolean
           created_at?: string
           email?: string | null
           full_name?: string
           id?: string
+          payment_date?: string | null
+          payment_reference?: string | null
           phone?: string
           plan_name?: string
           plan_price?: number
+          proof_path?: string | null
+          status?: string
+          status_reason?: string | null
         }
         Relationships: []
       }

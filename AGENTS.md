@@ -11,3 +11,4 @@
 
 - Keep public content in TanStack file-based routes, with shared navigation and footer in the root shell, so every page has a stable, separately shareable URL.
 - Keep enquiry submissions behind server-side validation and privileged server writes, with no browser read or insert grants, to protect personal details and prevent validation bypass.
+- Keep payment-proof files in a private Storage bucket and issue only short-lived, order-scoped upload links after server-side validation; email notifications must run only after persisted writes and use the managed email sender once its owned domain is configured.

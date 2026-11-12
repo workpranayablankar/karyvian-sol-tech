@@ -5,3 +5,6 @@
 - [x] Plan cards show full plan details, then continue to UPI payment (QR + WhatsApp confirmation).
 - [x] Add IT Services & Software Development division: dedicated page, project enquiry form, homepage band, and navigation entry.
 - [x] Rename the company to Infogenify across all site content, metadata, and payment details.
+- [ ] Extend career-plan orders with payment reference, payment date, amount paid, optional private screenshot, and manual verification status; never activate service from an upload alone.
+- [ ] Add admin and customer email notifications after confirmed saves; blocked until an owned sender domain is configured.
+- [ ] Keep account registration, in-site admin/status management, and payment gateway out of scope as requested.
