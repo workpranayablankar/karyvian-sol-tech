@@ -8,3 +8,4 @@
 - [ ] Extend career-plan orders with payment reference, payment date, amount paid, optional private screenshot, and manual verification status; never activate service from an upload alone.
 - [ ] Add admin and customer email notifications after confirmed saves; blocked until an owned sender domain is configured.
 - [ ] Keep account registration, in-site admin/status management, and payment gateway out of scope as requested.
+- [ ] Add the user's uploaded Infogenify logo to the site branding and favicon.
