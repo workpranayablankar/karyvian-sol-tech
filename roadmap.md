@@ -9,3 +9,6 @@
 - [ ] Add admin and customer email notifications after confirmed saves; blocked until an owned sender domain is configured.
 - [ ] Keep account registration, in-site admin/status management, and payment gateway out of scope as requested.
 - [x] Add the user's uploaded Infogenify logo to the site branding and favicon.
+
+- [ ] Apply the premium visual redesign across existing pages while preserving routes, forms, and payment behavior.
+- [ ] Update the UPI ID in the website and keep WhatsApp payment confirmation personalized with the customer’s entered details.
