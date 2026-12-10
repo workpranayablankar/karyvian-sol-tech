@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Headphones, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/site/brand";
@@ -24,18 +24,34 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    function updateHeader() {
+      setIsScrolled(window.scrollY > 24);
+    }
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
       <div className="site-container header-inner">
         <Brand />
         <nav className="desktop-navigation" aria-label="Main navigation">
           <NavigationLinks />
         </nav>
         <div className="header-actions">
-          <Button asChild size="sm">
-            <Link to="/career-services">
-              Explore Career Services <ArrowUpRight aria-hidden="true" />
+          <Button asChild size="sm" variant="ghost" className="support-button">
+            <a href={`mailto:${company.contact.email}`}>
+              <Headphones aria-hidden="true" /> Support
+            </a>
+          </Button>
+          <Button asChild size="sm" className="header-enquiry-button">
+            <Link to="/contact">
+              Start an enquiry <ArrowUpRight aria-hidden="true" />
             </Link>
           </Button>
         </div>
@@ -58,11 +74,18 @@ export function SiteHeader() {
         aria-label="Mobile navigation"
       >
         <NavigationLinks onNavigate={() => setMenuOpen(false)} />
-        <Button asChild className="mt-2 w-fit">
-          <Link to="/career-services" onClick={() => setMenuOpen(false)}>
-            Explore Career Services <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
+        <div className="mobile-navigation-actions">
+          <Button asChild variant="outline">
+            <a href={`mailto:${company.contact.email}`} onClick={() => setMenuOpen(false)}>
+              <Headphones aria-hidden="true" /> Contact support
+            </a>
+          </Button>
+          <Button asChild>
+            <Link to="/contact" onClick={() => setMenuOpen(false)}>
+              Start an enquiry <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
       </nav>
     </header>
   );
@@ -124,12 +147,38 @@ export function SiteShell({ children }: { children: ReactNode }) {
 }
 
 export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
+export function PageIntro({
+  eyebrow,
+  title,
+  accent,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  children: ReactNode;
+}) {
+  const accentStart = accent ? title.lastIndexOf(accent) : -1;
+
   return (
     <section className="inner-hero">
       <div className="site-container">
         <span className="eyebrow">{eyebrow}</span>
-        <h1 className="inner-title">{title}</h1>
+        <h1 className="inner-title">
+          {accentStart >= 0 && accent ? (
+            <>
+              {title.slice(0, accentStart)}
+              <span className="gradient-text">{accent}</span>
+              {title.slice(accentStart + accent.length)}
+            </>
+          ) : title}
+        </h1>
         <div className="inner-intro">{children}</div>
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <Link to="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{eyebrow}</span>
+        </nav>
       </div>
     </section>
   );

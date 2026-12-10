@@ -198,7 +198,7 @@ export const packages = [
 ] as const;
 
 export const upiPayment = {
-  upiId: "pranayablankar@oksbi",
+  upiId: "pranayablankar@okhdfcbank",
   payeeName: "Infogenify",
   paymentNote: "One-time payment. Final scope, deliverables, and timing are confirmed with you before you pay.",
   confirmNote:

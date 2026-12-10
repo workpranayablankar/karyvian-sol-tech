@@ -28,7 +28,8 @@ describe("Infogenify career plan pricing", () => {
 describe("UPI payment details", () => {
   it("builds the payment link for the confirmed UPI ID and plan amount", () => {
     const uri = buildUpiUri("Career Boost", 999);
-    expect(uri).toContain("pa=pranayablankar%40oksbi");
+    expect(upiPayment.upiId).toBe("pranayablankar@okhdfcbank");
+    expect(uri).toContain("pa=pranayablankar%40okhdfcbank");
     expect(uri).toContain("am=999.00");
     expect(uri).toContain("cu=INR");
     expect(uri).toContain("tn=Infogenify%20Career%20Boost");
