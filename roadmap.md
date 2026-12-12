@@ -12,3 +12,4 @@
 
 - [ ] Apply the premium visual redesign across existing pages while preserving routes, forms, and payment behavior.
 - [ ] Update the UPI ID in the website and keep WhatsApp payment confirmation personalized with the customer’s entered details.
+- [ ] Resume and finish the previously requested Infogenify redesign and payment-details update.

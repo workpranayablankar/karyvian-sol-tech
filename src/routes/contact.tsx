@@ -24,7 +24,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return <SiteShell>
-    <PageIntro eyebrow="Get in touch" title="Tell us what support you’re looking for.">
+    <PageIntro eyebrow="Get in touch" title="Tell us what support you’re looking for." accent="support you’re looking for.">
       <p>Choose the enquiry that fits. Share only the details needed to understand your request.</p>
     </PageIntro>
     <section className="content-section">

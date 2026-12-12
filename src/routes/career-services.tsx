@@ -5,6 +5,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
 import { PlanModal } from "@/components/site/plan-modal";
+import { ArtCard } from "@/components/site/art-card";
 import { careerDisclaimer, careerServices, interviewGoal, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/career-services")({
@@ -33,15 +34,20 @@ function CareerServicesPage() {
   }
 
   return <SiteShell>
-    <PageIntro eyebrow="Career services" title="Practical support for your next step.">
+    <PageIntro eyebrow="Career services" title="Practical support for your next step." accent="next step.">
       <p>Choose focused help for the part of your career journey you’re working on. We’ll confirm the scope, deliverables, price, and timing before you begin.</p>
     </PageIntro>
     <section className="content-section">
-      <div className="site-container service-detail-list">
-        {careerServices.map((service) => <article className="service-detail" key={service.title}>
-          <h2>{service.title}</h2><p>{service.description}</p>
+      <div className="site-container service-detail-list art-detail-grid">
+        {careerServices.map((service, index) => <ArtCard
+          key={service.title}
+          art={`career-detail-${index + 1}`}
+          title={service.title}
+          description={service.description}
+          className="service-detail-card"
+        >
           <ul className="check-list">{service.deliverables.map((deliverable) => <li key={deliverable}><Check aria-hidden="true" />{deliverable}</li>)}</ul>
-        </article>)}
+        </ArtCard>)}
         </div>
         <div className="notice-box mt-6">
           <p className="font-semibold">{interviewGoal.headline}</p>

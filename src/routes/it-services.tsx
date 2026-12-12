@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { ProjectEnquiryForm } from "@/components/site/project-enquiry-form";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { ArtCard } from "@/components/site/art-card";
 import { company, itCapabilities, itFaqs, itIndustries, itProcess, itServices } from "@/lib/site-content";
 
 export const Route = createFileRoute("/it-services")({
@@ -27,7 +28,7 @@ const itIcons = [Cog, Layout, Layers, Smartphone, Code2, Cloud, Bot, LifeBuoy] a
 
 function ItServicesPage() {
   return <SiteShell>
-    <PageIntro eyebrow="IT & Software Development" title="Turning Ideas Into Powerful Digital Solutions.">
+    <PageIntro eyebrow="IT & Software Development" title="Turning Ideas Into Powerful Digital Solutions." accent="Digital Solutions.">
       <p>Infogenify builds software, web platforms, and intelligent tools for startups, businesses, entrepreneurs, and organizations — from the first sketch to launch and beyond.</p>
       <div className="hero-actions mt-5">
         <Button asChild size="lg"><a href="#project-enquiry">Let’s Build Your Project <ArrowRight aria-hidden="true" /></a></Button>
@@ -42,14 +43,17 @@ function ItServicesPage() {
           <h2>Software and digital solutions, end to end.</h2>
           <p>Start with the capability your project needs; combine them as your product grows.</p>
         </div>
-        <div className="it-service-grid">
+        <div className="it-service-grid art-grid">
           {itServices.map((service, index) => {
             const Icon = itIcons[index % itIcons.length] ?? Cog;
-            return <article className="service-item" key={service.title}>
-              <span className="service-icon"><Icon size={21} aria-hidden="true" /></span>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </article>;
+            return <ArtCard
+              key={service.title}
+              art={`technology-${index + 1}`}
+              title={service.title}
+              description={service.description}
+            >
+              <span className="art-card-service-mark"><Icon size={18} aria-hidden="true" /> Digital capability</span>
+            </ArtCard>;
           })}
         </div>
       </div>

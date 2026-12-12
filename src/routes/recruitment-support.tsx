@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { PageIntro, SiteShell } from "@/components/site/site-shell";
+import { ArtCard } from "@/components/site/art-card";
 import { recruitmentServices } from "@/lib/site-content";
 
 export const Route = createFileRoute("/recruitment-support")({
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/recruitment-support")({
 
 function RecruitmentPage() {
   return <SiteShell>
-    <PageIntro eyebrow="For employers" title="Recruitment support, tailored to your hiring needs.">
+    <PageIntro eyebrow="For employers" title="Recruitment support, tailored to your hiring needs." accent="hiring needs.">
       <p>Recruitment support is a separate service from candidate career guidance. Start with your roles, hiring requirements, and expected timeline.</p>
     </PageIntro>
     <section className="content-section">
@@ -44,11 +45,13 @@ function RecruitmentPage() {
           <h2>Recruitment support we can discuss.</h2>
           <p>The scope, terms, and engagement are agreed with you before any work begins.</p>
         </div>
-        <div className="service-grid">
-          {recruitmentServices.map((service) => <article className="service-item" key={service.title}>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-          </article>)}
+        <div className="service-grid art-grid recruitment-art-grid">
+          {recruitmentServices.map((service, index) => <ArtCard
+            key={service.title}
+            art={`recruitment-${index + 1}`}
+            title={service.title}
+            description={service.description}
+          />)}
         </div>
         <div className="mt-8"><Button asChild><Link to="/contact">Send an employer enquiry <ArrowRight aria-hidden="true" /></Link></Button></div>
       </div>

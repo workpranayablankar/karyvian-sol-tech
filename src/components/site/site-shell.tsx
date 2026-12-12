@@ -146,7 +146,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
 export function PageIntro({
   eyebrow,
   title,
