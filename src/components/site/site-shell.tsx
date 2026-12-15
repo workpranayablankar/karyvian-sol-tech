@@ -131,6 +131,7 @@ export function SiteFooter() {
           <span>© {year} Infogenify</span>
           <span>{company.tagline}</span>
         </div>
+        <p className="footer-disclaimer">Career support does not guarantee interviews, employment, or placement.</p>
       </div>
     </footer>
   );

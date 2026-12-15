@@ -7,7 +7,7 @@ import { PageIntro, SiteShell } from "@/components/site/site-shell";
 import { PlanModal } from "@/components/site/plan-modal";
 import { ArtCard } from "@/components/site/art-card";
 import careerGuidanceImage from "@/assets/career-guidance.jpg";
-import { careerDisclaimer, careerServices, company, interviewGoal, itServices, packages } from "@/lib/site-content";
+import { careerDisclaimer, careerServices, company, interviewGoal, packages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -47,8 +47,8 @@ function HomePage() {
             </p>
             <p className="hero-promise">{company.promise}</p>
             <div className="hero-actions">
-              <Button asChild size="lg"><Link to="/contact">Start an enquiry <ArrowRight aria-hidden="true" /></Link></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/contact">Book a session</Link></Button>
+              <Button asChild size="lg" className="hero-primary-action"><Link to="/contact">Start an enquiry <ArrowRight aria-hidden="true" /></Link></Button>
+              <Button asChild size="lg" variant="outline" className="hero-secondary-action"><Link to="/contact">Book a session</Link></Button>
             </div>
             <Link className="hero-text-link" to="/career-services">Explore career services <ArrowRight aria-hidden="true" /></Link>
             <p className="hero-location">{company.strapline} <span aria-hidden="true">·</span> Based in {company.location}</p>
@@ -172,8 +172,8 @@ function HomePage() {
         <div className="site-container final-cta-inner">
           <div><span className="eyebrow">Your next step starts here</span><h2>Ready for your next <span className="gradient-text">step?</span></h2></div>
           <div className="final-cta-actions">
-            <Button asChild size="lg"><Link to="/contact">Start an enquiry <ArrowRight aria-hidden="true" /></Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/contact">Book a session</Link></Button>
+            <Button asChild size="lg" className="cta-primary-action"><Link to="/contact">Start an enquiry <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="cta-secondary-action"><Link to="/contact">Book a session</Link></Button>
             <a className="final-cta-email" href={`mailto:${company.contact.email}`}>Prefer email? Contact support</a>
           </div>
         </div>
