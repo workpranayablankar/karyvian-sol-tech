@@ -73,19 +73,23 @@ export function SiteHeader() {
         data-open={menuOpen}
         aria-label="Mobile navigation"
       >
-        <NavigationLinks onNavigate={() => setMenuOpen(false)} />
-        <div className="mobile-navigation-actions">
-          <Button asChild variant="outline">
-            <a href={`mailto:${company.contact.email}`} onClick={() => setMenuOpen(false)}>
-              <Headphones aria-hidden="true" /> Contact support
-            </a>
-          </Button>
-          <Button asChild>
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>
-              Start an enquiry <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
+        {menuOpen ? (
+          <>
+            <NavigationLinks onNavigate={() => setMenuOpen(false)} />
+            <div className="mobile-navigation-actions">
+              <Button asChild variant="outline">
+                <a href={`mailto:${company.contact.email}`} onClick={() => setMenuOpen(false)}>
+                  <Headphones aria-hidden="true" /> Contact support
+                </a>
+              </Button>
+              <Button asChild>
+                <Link to="/contact" onClick={() => setMenuOpen(false)}>
+                  Start an enquiry <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </>
+        ) : null}
       </nav>
     </header>
   );

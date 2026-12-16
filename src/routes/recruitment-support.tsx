@@ -45,7 +45,7 @@ function RecruitmentPage() {
           <h2>Recruitment support we can discuss.</h2>
           <p>The scope, terms, and engagement are agreed with you before any work begins.</p>
         </div>
-        <div className="service-grid art-grid recruitment-art-grid">
+        <div className="art-grid recruitment-art-grid">
           {recruitmentServices.map((service, index) => <ArtCard
             key={service.title}
             art={`recruitment-${index + 1}`}

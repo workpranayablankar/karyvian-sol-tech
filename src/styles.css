@@ -1292,7 +1292,7 @@
 .inner-title { max-width: 15ch; color: white; font-size: clamp(2.75rem, 5.7vw, 5rem); letter-spacing: -0.065em; line-height: 1.02; }
 .inner-intro { max-width: 48rem; color: color-mix(in oklab, white 72%, transparent); }
 .inner-hero .hero-actions a { border-radius: 999px; }
-.inner-hero .hero-actions a[ href^="mailto:" ] { border: 1px solid color-mix(in oklab, white 28%, transparent); background: color-mix(in oklab, white 7%, transparent); color: white; }
+.inner-hero .hero-actions a[href^="mailto:"] { border: 1px solid color-mix(in oklab, white 28%, transparent); background: color-mix(in oklab, white 7%, transparent); color: white; }
 .breadcrumb { display: flex; align-items: center; gap: 0.55rem; margin-top: 2rem; color: color-mix(in oklab, white 58%, transparent); font-size: 0.75rem; }
 .breadcrumb a { color: color-mix(in oklab, white 75%, transparent); text-decoration: none; }
 .breadcrumb [aria-current="page"] { color: #5fe0ca; }
@@ -1301,6 +1301,7 @@
 .form-panel { border-radius: 1.2rem; box-shadow: 0 20px 55px -44px oklch(0.2 0.04 260 / 0.6); }
 .form-panel input, .form-panel select, .form-panel textarea, .contact-layout input, .contact-layout textarea { border-radius: 0.7rem; }
 .site-footer { border-top: 0; background: var(--brand-deep); color: white; }
+.site-header .brand-logo, .site-footer .brand-logo { padding: 0.18rem 0.28rem; border-radius: 0.42rem; background: white; }
 .site-footer .brand-tagline { color: color-mix(in oklab, white 66%, transparent); }
 .site-footer .footer-brand p, .site-footer .text-muted-foreground { color: color-mix(in oklab, white 62%, transparent); }
 .site-footer .footer-brand p.text-primary { color: #5fe0ca; }
